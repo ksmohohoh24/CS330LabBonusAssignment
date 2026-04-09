@@ -1,23 +1,27 @@
-import logo from './logo.svg';
-import './App.css';
+import "bootstrap/dist/css/bootstrap.min.css";
+import "./App.css";
+
+import AppNavbar from "./Navbar";
+import Cards from "./Card";
 
 function App() {
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      {/* Navbar at top */}
+      <AppNavbar />
+
+      {/* Page content */}
+      <div className="container mt-4">
+        <h1 className="text-center">CS 330L</h1>
+        <h2 className="text-center">Section - 11</h2>
+        <p className="text-center">WVU ID: 800436572</p>
+        <p className="text-center">Hi I am Karim</p>
+
+        {/* Cards section */}
+        <div id="cards" className="mt-4">
+          <Cards />
+        </div>
+      </div>
     </div>
   );
 }
