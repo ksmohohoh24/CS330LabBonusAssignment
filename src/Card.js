@@ -1,52 +1,83 @@
-import { useState } from "react";
-import { Card, Button, Row, Col } from "react-bootstrap";
-import ModalComponent from "./ModalComponent";
+import { useState } from 'react';
+import Button from 'react-bootstrap/Button';
+import Card from 'react-bootstrap/Card';
+import CardGroup from 'react-bootstrap/CardGroup';
+import Modal from 'react-bootstrap/Modal';
 
-export default function Cards() {
+function Cards() {
   const [show, setShow] = useState(false);
-  const [selectedCard, setSelectedCard] = useState(null);
 
   const handleClose = () => setShow(false);
-
-  const handleShow = (card) => {
-    setSelectedCard(card);
-    setShow(true);
-  };
-
-  const data = [
-    { id: 1, title: "Card 1", text: "This is card 1" },
-    { id: 2, title: "Card 2", text: "This is card 2" },
-    { id: 3, title: "Card 3", text: "This is card 3" },
-  ];
+  const handleShow = () => setShow(true);
 
   return (
     <>
-      <Row>
-        {data.map((card) => (
-          <Col md={4} key={card.id}>
-            <Card className="mb-3">
-              <Card.Body>
-                <Card.Title>{card.title}</Card.Title>
-                <Card.Text>{card.text}</Card.Text>
+      <CardGroup>
+        <Card>
+          <Card.Img variant="top" src="holder.js/100px160" />
+          <Card.Body>
+            <Card.Title>Card title</Card.Title>
+            <Card.Text>
+              published april 9 2026
+            </Card.Text>
+            <Button variant="primary" onClick={handleShow}>
+              launch demo modal
+            </Button>
+          </Card.Body>
+          <Card.Footer>
+            <small className="text-muted">karim masad</small>
+          </Card.Footer>
+        </Card>
 
-                <Button
-                  variant="primary"
-                  onClick={() => handleShow(card)}
-                >
-                  Open Modal
-                </Button>
-              </Card.Body>
-            </Card>
-          </Col>
-        ))}
-      </Row>
+        <Card>
+          <Card.Img variant="top" src="holder.js/100px160" />
+          <Card.Body>
+            <Card.Title>Card title</Card.Title>
+            <Card.Text>
+              published april 9 2026
+            </Card.Text>
+            <Button variant="primary" onClick={handleShow}>
+              launch demo modal
+            </Button>
+          </Card.Body>
+          <Card.Footer>
+            <small className="text-muted">karim masad</small>
+          </Card.Footer>
+        </Card>
 
-      <ModalComponent
-        show={show}
-        handleClose={handleClose}
-        title={selectedCard?.title}
-        content={selectedCard?.text}
-      />
+        <Card>
+          <Card.Img variant="top" src="holder.js/100px160" />
+          <Card.Body>
+            <Card.Title>Card title</Card.Title>
+            <Card.Text>
+             published april 9 2026
+            </Card.Text>
+            <Button variant="primary" onClick={handleShow}>
+              launch demo modal
+            </Button>
+          </Card.Body>
+          <Card.Footer>
+            <small className="text-muted">karim masad </small>
+          </Card.Footer>
+        </Card>
+      </CardGroup>
+
+      <Modal show={show} onHide={handleClose}>
+        <Modal.Header closeButton>
+          <Modal.Title>Modal heading</Modal.Title>
+        </Modal.Header>
+        <Modal.Body>modal text</Modal.Body>
+        <Modal.Footer>
+          <Button variant="secondary" onClick={handleClose}>
+            Close
+          </Button>
+          <Button variant="primary" onClick={handleClose}>
+            Save Changes
+          </Button>
+        </Modal.Footer>
+      </Modal>
     </>
   );
 }
+
+export default Cards;

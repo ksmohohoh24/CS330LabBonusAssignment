@@ -17,12 +17,12 @@ body {
 
 .navbar-brand,
 .nav-link {
-  color: white !important;
+  color: rgb(255, 255, 255) !important;
   font-weight: 500;
 }
 
 h1 {
-  color: #0f766e;
+  color: #007BA7;
   font-weight: 800;
   font-size: 3rem;
   letter-spacing: 1px;
@@ -57,7 +57,7 @@ p {
 }
 
 .btn-primary {
-  background-color: #14b8a6 !important;
+  background-color: #f54927 !important;
   border: none;
   font-size: 1rem;
   padding: 10px 16px;
